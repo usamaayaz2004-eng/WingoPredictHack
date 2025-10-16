@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+    <title>System Access</title>
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #000;
+            color: lime;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .login-container {
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 30px;
+            border-radius: 10px;
+            border: 2px solid lime;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
+        h1 {
+            color: lime;
+            text-shadow: 0 0 5px lime;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        p {
+            color: #ccc;
+        }
+        input[type="password"] {
+            width: calc(100% - 22px);
+            padding: 12px;
+            margin-bottom: 20px;
+            background-color: #1a1a1a;
+            border: 1px solid lime;
+            border-radius: 6px;
+            font-size: 16px;
+            color: lime;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        .btn {
+            color: black;
+            background-color: lime;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-decoration: none;
+            display: block;
+            font-family: 'Courier New', Courier, monospace;
+            box-sizing: border-box; /* <<<<<< YEH WOH FIX HAI JO BUTTONS KO CENTER KAREGA */
+        }
+        .btn:hover {
+            box-shadow: 0 0 15px lime;
+        }
+        .btn-link {
+            background-color: transparent;
+            border: 2px solid lime;
+            color: lime;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <h1>By Wingo Tips & Tricks</h1>
+        <p>Verification Required. Enter Access Code.</p>
+        <input type="password" id="password" placeholder="CODE: ******">
+        
+        <button onclick="checkPassword()" class="btn">[ Login ]</button>
+        
+        <a href="https://fantasygems.xyz/#/register?invitationCode=345841225192" class="btn btn-link">[ GAME LINK ]</a>
+        <a href="https://whatsapp.com/channel/0029VbBbZBZCsU9US973BO0o" class="btn btn-link">[ WHATSAPP ]</a>
+    </div>
+
+    <script>
+        function checkPassword() {
+            const correctPassword = "ali1122";
+            const enteredPassword = document.getElementById('password').value;
+
+            if (enteredPassword === correctPassword) {
+                window.location.href = "prediction.html";
+            } else {
+                alert("ACCESS DENIED: INVALID CODE");
+            }
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+    <title>Prediction Module</title>
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            /* BACKGROUND IMAGE YAHAN SE HATA DI GAYI HAI */
+            background-color: #000; /* Simple Black Background */
+            color: red;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .container {
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid red;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        h1 {
+            color: red;
+            text-shadow: 0 0 5px red;
+        }
+        p {
+            color: #ccc;
+        }
+        input[type="number"] {
+            width: calc(100% - 22px);
+            padding: 10px;
+            margin-bottom: 20px;
+            background-color: #1a1a1a;
+            border: 1px solid red;
+            border-radius: 6px;
+            font-size: 16px;
+            color: red;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        button {
+            color: black;
+            background-color: red;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 18px;
+            font-weight: bold;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        button:hover {
+            box-shadow: 0 0 15px red;
+        }
+        #predictionResult {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>By Wingo Tips & Tricks</h1>
+        <p>Input Period ID (Last 3 Digits)</p>
+        <input type="number" id="periodId" placeholder="e.g., 123">
+        <button onclick="generatePrediction()">[ PREDICT ]</button>
+        <div id="predictionResult"></div>
+    </div>
+
+    <script>
+        function generatePrediction() {
+            const periodIdInput = document.getElementById('periodId');
+            const resultDiv = document.getElementById('predictionResult');
+            const periodId = parseInt(periodIdInput.value);
+
+            if (isNaN(periodId) || periodId < 0 || periodId > 999) {
+                resultDiv.innerHTML = `<p style="color: #FF5733;">// ERROR: INVALID INPUT //</p>`;
+                return;
+            }
+
+            const lastDigit = periodId % 10;
+            let colorPrediction = '';
+            let numberPrediction = '';
+
+            if (lastDigit >= 0 && lastDigit <= 4) {
+                colorPrediction = '<span style="color: #39FF14;">Green</span>';
+            } else {
+                colorPrediction = '<span style="color: #FF3131;">Red</span>';
+            }
+
+            if (lastDigit % 2 === 0) {
+                numberPrediction = 'Even';
+            } else {
+                numberPrediction = 'Odd';
+            }
+
+            resultDiv.innerHTML = `
+                <p>TARGET COLOR: ${colorPrediction}</p>
+                <p>TARGET TYPE: ${numberPrediction}</p>
+            `;
+        }
+    </script>
+
+</body>
+</html>
